@@ -1,11 +1,18 @@
-#!/bin/bash
+windows script
 
-PROJECT_DIR="C:\Users\Administrator\Desktop"
+@echo off
 
-cd "$PROJECT_DIR" || exit
+set PROJECT_DIR=C:\Users\Administrator\Desktop
+
+cd /d "%PROJECT_DIR%" || exit /b 1
+
+for /f "tokens=1-3 delims=/ " %%a in ("%date%") do set TODAY=%date%
+set NOW=%time%
 
 git add .
-git commit -m "Automated backup $(date '+%Y-%m-%d %H:%M:%S')"
-git push origin main
+git commit -m "Automated backup %TODAY% %NOW%"
+git push
 
-echo "Repository updated."
+echo Repository updated.
+pause
+
